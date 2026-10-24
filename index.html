@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B2545"><title>Literature Review | Whose Flood Is on the Map?</title>
+<style>
+:root{--blue:#8DD0FF;--red:#E5383B;--redl:#FF7A7C;--text:#EAF3FF;--muted:#B8C9DE;--page:26px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+body{background:#0B2545;color:var(--text);display:flex;justify-content:center;align-items:stretch;padding:12px 14px;overflow:hidden}
+#rain{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{width:min(1120px,100%);height:100%;position:relative;z-index:1;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;perspective:2200px;padding:6px 0}
+.book{position:relative;width:min(980px,100%);height:100%;max-height:560px;display:flex;transform-style:preserve-3d;filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
+.water{position:absolute;inset:0;border-radius:var(--page);overflow:hidden;z-index:0;background:rgba(5,16,38,.5)}
+.fill{position:absolute;left:0;right:0;bottom:0;height:8%;transition:height 1.1s cubic-bezier(.3,.7,.2,1);background:linear-gradient(180deg,rgba(141,208,255,.75),rgba(19,87,155,.85) 30%,rgba(8,40,90,.95))}
+.fill:before{content:"";position:absolute;left:0;top:-22px;width:200%;height:24px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='24' viewBox='0 0 400 24'><path d='M0 12 Q50 0 100 12 T200 12 T300 12 T400 12 V24 H0Z' fill='%238DD0FF' fill-opacity='.75'/></svg>") repeat-x;background-size:400px 24px;animation:wave 6s linear infinite}
+@keyframes wave{to{transform:translateX(-400px)}}
+.paper,.face{width:50%;position:relative;padding:clamp(16px,min(3.6vw,5.5vh),46px);overflow:hidden}
+.paper{z-index:2;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.left{border-radius:var(--page) 0 0 var(--page);border-right:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),-6px 4px 0 -2px rgba(255,255,255,.1),-12px 8px 0 -4px rgba(255,255,255,.06)}
+.right{border-radius:0 var(--page) var(--page) 0;border-left:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),6px 4px 0 -2px rgba(255,255,255,.1),12px 8px 0 -4px rgba(255,255,255,.06)}
+.left:after,.right:after{content:"";position:absolute;top:0;bottom:0;width:70px;pointer-events:none}
+.left:after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.28))}
+.right:after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.28))}
+.num{position:absolute;right:-6px;bottom:-34px;font:800 clamp(7rem,15vw,12rem)/1 "Segoe UI",system-ui,sans-serif;color:rgba(255,255,255,.07);pointer-events:none;letter-spacing:-.04em}
+.section-no{position:relative;font-size:.72rem;letter-spacing:.2em;color:var(--redl);text-transform:uppercase;font-weight:700}
+h2{position:relative;font:700 clamp(1.1rem,min(2.7vw,4.2vh),2.2rem)/1.12 "Segoe UI",system-ui,sans-serif;margin:16px 0 12px;color:#fff}
+p{position:relative;font-size:clamp(.74rem,min(1.3vw,2.1vh),1.04rem);line-height:1.62;margin:0 0 14px;color:var(--text)}
+small{position:relative;display:block;font-size:.76rem;line-height:1.5;color:var(--muted)}
+.rule{position:relative;width:52px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--redl));margin:14px 0}
+.chip{position:relative;display:inline-block;font-size:.72rem;letter-spacing:.08em;color:var(--blue);border:1px solid rgba(141,208,255,.45);background:rgba(141,208,255,.1);padding:5px 12px;border-radius:999px;margin-bottom:6px}
+.short{position:relative;font-size:clamp(.76rem,min(1.35vw,2.1vh),1.06rem);line-height:1.5;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);border-radius:16px;padding:12px 16px;margin:16px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.short b{color:var(--blue);letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;display:block;margin-bottom:4px}
+.next{color:var(--blue)}
+.folio{position:absolute;bottom:18px;font-size:.78rem;color:var(--muted);letter-spacing:.08em}.l .folio{left:34px}.r .folio{right:34px}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:10;pointer-events:none;visibility:hidden}
+.face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(160deg,#2a6fb0,#123c70 60%,#0c2a52);border:1px solid rgba(255,255,255,.3)}
+.face.front{border-radius:0 var(--page) var(--page) 0}
+.face.back{transform:rotateY(180deg);border-radius:var(--page) 0 0 var(--page)}
+.face.front:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.3));pointer-events:none}
+.face.back:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.3));pointer-events:none}
+.shade{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,20,.35);opacity:0;transition:opacity .38s ease-in;pointer-events:none;z-index:3}
+.leaf.go .shade{opacity:1}
+.cover{z-index:30;position:absolute;inset:0;margin:auto;width:51%;min-width:300px;height:100%;display:flex;align-items:center;justify-content:center;border-radius:var(--page);border:1px solid rgba(255,255,255,.45);background:linear-gradient(150deg,rgba(141,208,255,.34),rgba(19,87,155,.5) 45%,rgba(5,16,38,.78));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.55);overflow:hidden;transition:opacity .5s,transform .6s}
+.cover.gone{opacity:0;transform:scale(1.06);pointer-events:none}
+.cover:before{content:"";position:absolute;left:-20%;top:-32%;width:140%;height:60%;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent);border-radius:50%;transform:rotate(-8deg)}
+.ring{position:absolute;left:50%;bottom:14%;width:40px;height:12px;margin-left:-20px;border:2px solid rgba(141,208,255,.7);border-radius:50%;opacity:0;animation:ring 3.6s ease-out infinite}
+.ring:nth-child(2){animation-delay:1.2s}.ring:nth-child(3){animation-delay:2.4s}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(11);opacity:0}}
+.coverframe{position:relative;text-align:center;padding:18px 12px;margin-bottom:60px}
+.coverlabel{font:800 clamp(1.8rem,3.8vw,3.3rem)/1.15 "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.coverlabel em{font-style:normal;color:var(--redl)}
+.coverline{width:56px;height:3px;border-radius:2px;background:var(--red);margin:18px auto}
+.coversub{letter-spacing:.25em;font-size:clamp(.58rem,1.1vw,.84rem);text-transform:uppercase;color:var(--blue)}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px auto 6px;flex:none}
+button{border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.13);color:#fff;padding:9px 20px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;backdrop-filter:blur(10px);transition:background .2s,transform .15s}
+button:hover:not(:disabled){background:rgba(255,255,255,.26);transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed}
+.progress{font-size:.84rem;color:var(--muted);min-width:96px;text-align:center}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:4px;flex:none;min-height:8px}.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}.dot.on{background:var(--redl);transform:scale(1.35)}
+.tip{text-align:center;color:var(--muted);font-size:.76rem;margin:4px 0 0;flex:none}
+@media(max-height:720px){.tip{display:none}}@media(max-height:600px){.dots{display:none}.paper,.face{padding:14px 18px}.short{padding:8px 12px;margin-top:8px}.rule{margin:8px 0}h2{margin:8px 0 6px}}
+@media(max-width:680px){body{padding:8px 6px}.paper,.face{padding:18px 14px}h2{margin:8px 0;font-size:1.08rem}p{font-size:.75rem;line-height:1.48;margin-bottom:8px}small{font-size:.62rem}.section-no{font-size:.54rem}.rule{margin:8px 0}.short{font-size:.72rem;padding:8px 10px;margin-top:8px}.chip{font-size:.58rem;padding:3px 8px}.folio{bottom:10px!important}.l .folio{left:14px}.r .folio{right:14px}.cover{width:86%;min-width:0}.num{font-size:5rem;bottom:-14px}}
+@media(prefers-reduced-motion:reduce){.leaf{display:none}.fill:before,.ring{animation:none}}
+</style></head><body><canvas id="rain"></canvas><main><div class="stage"><section class="book" aria-label="Interactive literature review book"><div class="water"><div class="fill" id="fill"></div></div><article class="paper left l" id="left" aria-live="polite"></article><article class="paper right r" id="right" aria-live="polite"></article><div class="leaf" id="leaf" aria-hidden="true"><div class="face front r" id="front"><div class="shade"></div></div><div class="face back l" id="back"><div class="shade"></div></div></div><div class="cover" id="cover"><span class="ring"></span><span class="ring"></span><span class="ring"></span><div class="coverframe"><div class="coverlabel">LITERATURE<br>REVIEW<em>.</em></div><div class="coverline"></div><div class="coversub">Whose Flood Is on the Map?</div></div></div></section></div><nav class="controls" aria-label="Book page controls"><button id="prev" aria-label="Previous spread">&larr; Previous</button><span id="progress" class="progress">Cover</span><button id="next" aria-label="Next spread">Open book &rarr;</button></nav><div class="dots" id="dots"></div><p class="tip">The water rises as you read. Turn the pages with the arrows or the arrow keys.</p></main>
+<script>
+const spreads=[
+{num:'01',title:'How Canada maps floods',source:'Natural Resources Canada and Public Safety Canada · 2018',paragraph:'The federal framework defines flood mapping as the delineation of a flood on a base map, built around a design flood. A hazard map shows where a flood of a chosen size is expected to reach.',short:'The design flood is the frame that the July 1 loss falls outside of.',next:'Next step: find federal guidance on mapping rain driven flooding.',cite:'Natural Resources Canada and Public Safety Canada. 2018. <i>Federal Flood Mapping Framework</i>. Federal Flood Mapping Guidelines Series. Ottawa: Government of Canada.'},
+{num:'02',title:'The silences of maps',source:'J. B. Harley · 1989',paragraph:'Harley argues that maps are not neutral reflections of reality. What a map shows and what it leaves out shapes how people understand a place.',short:'A basement flood that never appears on a hazard map is not evidence of safety.',next:'For this atlas, the question is not only where flooding is mapped, but whose losses remain unseen.',cite:'Harley, J. B. 1989. “Deconstructing the Map.” <i>Cartographica</i> 26 (2): 1–20.'},
+{num:'03',title:'Flooding beyond rivers',source:'Dan Sandink · 2016',paragraph:'Sandink separates three types of flooding in ground related homes: infiltration, stormwater overland flow, and sewer backup. Sewer backup is the only type widely insured in Canada.',short:'Each type leaves a different trace in the data, and none of them fits a river floodplain.',next:'The atlas will break out basement flooding, overland flow, and sewer backup where the data allows.',cite:'Sandink, Dan. 2016. “Urban Flooding and Ground Related Homes in Canada: An Overview.” <i>Journal of Flood Risk Management</i> 9 (3): 208–23.'},
+{num:'04',title:'The maps we do not have',source:'Sandink and Binns · 2021',paragraph:'Official flood hazard maps for urban and basement flooding are largely unavailable to the public across Canada. The authors also note that residents of basement apartments are particularly affected.',short:'Reported property flooding may not appear on any public hazard map.',next:'This gap anchors the research question of the atlas.',cite:'Sandink, Dan, and Andrew D. Binns. 2021. “Reducing Urban Flood Risk through Building and Lot Scale Flood Mitigation Approaches: Challenges and Opportunities.” <i>Frontiers in Water</i> 3: 689202.'},
+{num:'05',title:'Who bears the loss',source:'Oulahen et al. · 2015',paragraph:'Oulahen and colleagues built a social vulnerability index for flooding and revised it with municipal practitioners in Metro Vancouver. Their work pairs flood footprints with census indicators.',short:'Exposure to water is only part of who loses most.',next:'Next step: adapt their method to Ottawa census data, without assuming that calls to 311 capture every affected household.',cite:'Oulahen, Greg, Linda Mortsch, Kathy Tang, and Deborah Harford. 2015. “Unequal Vulnerability to Flood Hazards: ‘Ground Truthing’ a Social Vulnerability Index of Five Municipalities in Metro Vancouver, Canada.” <i>Annals of the Association of American Geographers</i> 105 (3): 473–95.'}
+];
+const $=id=>document.getElementById(id);
+const L=(d)=>`<span class="num">${d.num}</span><span class="section-no">Literature Review · ${d.num}</span><h2>${d.title}</h2><div class="rule"></div><p>${d.paragraph}</p><div class="short"><b>In short</b>${d.short}</div><span class="folio">${Number(d.num)*2-1}</span><div class="shade"></div>`;
+const R=(d)=>`<span class="chip">${d.source}</span><h2>Why this matters</h2><div class="rule"></div><p class="next">${d.next}</p><br><small><strong>Reference</strong><br>${d.cite}</small><span class="folio">${Number(d.num)*2}</span>`;
+let index=-1,busy=false;
+function chrome(){const n=spreads.length;$('fill').style.height=(index<0?8:12+((index+1)/n)*78)+'%';$('prev').disabled=index===-1;$('next').disabled=index===n-1;$('next').innerHTML=index===-1?'Open book &rarr;':'Next page &rarr;';$('progress').textContent=index===-1?'Cover':`Page ${index+1} of ${n}`;$('dots').innerHTML=index===-1?'':spreads.map((_,i)=>`<span class="dot ${i===index?'on':''}"></span>`).join('')}
+function setPages(i){const hidden=i<0;$('left').style.visibility=hidden?'hidden':'visible';$('right').style.visibility=hidden?'hidden':'visible';if(!hidden){$('left').innerHTML=L(spreads[i]);$('right').innerHTML=R(spreads[i])}else{$('left').innerHTML='';$('right').innerHTML=''}$('cover').classList.toggle('gone',!hidden)}
+function flip(dir){const leaf=$('leaf'),old=spreads[index],nu=spreads[index+dir];busy=true;
+ leaf.classList.remove('go');leaf.style.transition='none';
+ if(dir>0){$('front').innerHTML=R(old)+'<div class="shade"></div>';$('back').innerHTML=L(nu);$('right').innerHTML=R(nu);leaf.style.transform='rotateY(0deg)'}
+ else{$('front').innerHTML=R(nu)+'<div class="shade"></div>';$('back').innerHTML=L(old);$('left').innerHTML=L(nu);leaf.style.transform='rotateY(-180deg)'}
+ leaf.style.visibility='visible';leaf.offsetHeight;
+ leaf.style.transition='transform .85s cubic-bezier(.4,.1,.25,1)';leaf.classList.add('go');
+ leaf.style.transform=dir>0?'rotateY(-180deg)':'rotateY(0deg)';
+ index+=dir;chrome();
+ setTimeout(()=>{setPages(index);leaf.style.visibility='hidden';leaf.classList.remove('go');leaf.style.transition='none';busy=false},880)}
+function move(dir){if(busy)return;const t=index+dir;if(t<-1||t>=spreads.length)return;if(index===-1||t===-1){index=t;setPages(index);chrome();return}flip(dir)}
+$('next').addEventListener('click',()=>move(1));$('prev').addEventListener('click',()=>move(-1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+setPages(-1);chrome();
+// rain
+(function(){const c=$('rain'),x=c.getContext('2d');let w,h,drops=[];function size(){w=c.width=innerWidth;h=c.height=innerHeight;drops=Array.from({length:Math.floor(w/9)},()=>({x:Math.random()*w,y:Math.random()*h,l:10+Math.random()*22,s:6+Math.random()*9}))}size();addEventListener('resize',size);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(function loop(){x.clearRect(0,0,w,h);x.strokeStyle='rgba(180,215,255,.16)';x.lineWidth=1.2;x.beginPath();for(const d of drops){x.moveTo(d.x,d.y);x.lineTo(d.x-d.l*.2,d.y-d.l);d.y+=d.s;d.x-=d.s*.2;if(d.y-d.l>h){d.y=-10;d.x=Math.random()*w+h*.2}}x.stroke();requestAnimationFrame(loop)})()})();
+</script></body></html>
